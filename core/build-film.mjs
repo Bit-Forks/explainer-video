@@ -18,6 +18,7 @@ import { startStaticServer, REPO_ROOT, isDirectCliRun, resolvePythonBin } from "
 import { launchHeadlessBrowser, resolveTargetUrl } from "./render/browser.mjs";
 import { runReadcheck } from "./render/readcheck.mjs";
 import { renderExplainer } from "./render/render-video.mjs";
+import { captionsPath } from "./output-path.mjs";
 
 const VOICE_OFFSET = 0.25; // seconds before the voice starts, used for the mix and the .srt when the narration is one text
 
@@ -104,7 +105,7 @@ export async function buildCompleteFilm({
       }
       if (voice?.cues && outMp4) {
         fs.mkdirSync(path.dirname(path.resolve(outMp4)), { recursive: true });
-        fs.copyFileSync(path.join(tmpWork, "captions.srt"), outMp4.replace(/\.mp4$/i, ".srt"));
+        fs.copyFileSync(path.join(tmpWork, "captions.srt"), captionsPath(outMp4));
       }
 
       if (outMp4) {
