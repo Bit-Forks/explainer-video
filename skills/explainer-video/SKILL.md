@@ -108,6 +108,7 @@ Before rendering MP4, ALWAYS run automated visual QA (`[dual-aspect-qa.md](refer
 node "$EXPLAINER_ROOT/core/render/readcheck.mjs" <project-html-or-style> --aspect both
 ```
 
+- If a heavy scene loads correctly but times out waiting for `READY`, retry with `EXPLAINER_READY_TIMEOUT_MS=30000` in the environment (PowerShell: `$env:EXPLAINER_READY_TIMEOUT_MS = "30000"`). This can extend the 12 s check and metadata waits and the 15 s render startup wait to at most 60 s. Navigation limits stay unchanged. A ready scene proceeds immediately.
 - If `passed: false` (any text clipped near frame edges or overlapping another label >32%, or blank/frozen frames), fix layout coordinates in `index.html` and re-run until `"passed": true`! (Bound auto-repair loops to at most 3 passes.)
 
 ### Step 5 · Mix `-14 LUFS` Audio & Render Final 1080p MP4

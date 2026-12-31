@@ -15,7 +15,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { startStaticServer, REPO_ROOT, isDirectCliRun, resolvePythonBin } from "./render/server.mjs";
-import { launchHeadlessBrowser, resolveTargetUrl } from "./render/browser.mjs";
+import { launchHeadlessBrowser, readyTimeoutMs, resolveTargetUrl } from "./render/browser.mjs";
 import { runReadcheck } from "./render/readcheck.mjs";
 import { renderExplainer } from "./render/render-video.mjs";
 import { captionsPath } from "./output-path.mjs";
@@ -54,7 +54,7 @@ export async function buildCompleteFilm({
       await page.goto(`${srv.baseUrl}${resolved.urlPath}?aspect=${encodeURIComponent(aspect)}&capture=1${extraQ}`, {
         waitUntil: "networkidle",
       });
-      await page.waitForFunction(() => window.READY === true, null, { timeout: 12000 });
+      await page.waitForFunction(() => window.READY === true, null, { timeout: readyTimeoutMs(12000) });
       meta = await page.evaluate(() => ({
         ...(window.EXPLAINER_META || {}),
         duration: window.DUR || (window.EXPLAINER_META && window.EXPLAINER_META.duration) || 12,
